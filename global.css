@@ -192,6 +192,14 @@ img {
         text-align: left;
     }
 
+    h1 {
+    font-size: 3.625rem;
+    }
+
+    h2 {
+        font-size: 2.875rem;
+    }
+
     .header {
         display: flex;
         justify-content: space-between;
@@ -253,6 +261,13 @@ img {
 }
 
 @media screen and (min-width: 90em) {
+    .hero-title {
+        margin-bottom: 6.25rem;
+    }
+
+    .testemunho {
+        flex-direction: column;
+    }
     .row {
         gap: 3rem;
     }
