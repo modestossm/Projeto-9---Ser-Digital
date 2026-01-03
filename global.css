@@ -296,6 +296,10 @@ img {
         grid-column: 1 / 6;
     }
 
+    .row > .lg-1_7 {
+        grid-column: 1 / 8;
+    }
+
     .row > .lg-8_12 {
         grid-column: 8 / 13;
     }
