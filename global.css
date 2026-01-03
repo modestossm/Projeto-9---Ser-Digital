@@ -34,18 +34,47 @@ body {
     margin-top: 0;
 }
 
+.header {
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+}
+
 .header-menu {
     list-style-type: none;
     padding: 0;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    margin: 0;
     text-align: right;
 
-    display: none;
+    /* display: none; */
+
+    max-height: 0;
+    overflow: hidden;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100px;
+    background-color: white;
+
+    transition: max-height .3s;
+
+}
+
+.header-menu li {
+    padding: .25em 0;
 }
 
 .header-menu a {
     display: block;
-    padding: 2em 0;
+    padding: 1.75em 0;
+}
 
+.header nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
 a {
@@ -62,10 +91,6 @@ h1 {
 
 h2 {
     font-size: 2rem;
-}
-
-.header {
-    text-align: left;
 }
 
 .btn {
@@ -234,13 +259,18 @@ img {
     }
 
     .header {
-        display: flex;
-        justify-content: space-between;
         align-items: center;
     }
 
+    .menu-btn, .menu-icon {
+        display: none;
+    }
+
     .header-menu {
-        display: block;
+        /* display: block; */
+        position: static;
+        max-height: initial;
+        background-color: initial;
         margin: 0;
 
         & li {
@@ -327,4 +357,60 @@ img {
     .row > .lg-8_12 {
         grid-column: 8 / 13;
     }
+}
+
+.menu-icon {
+    position: relative;
+    cursor: pointer;
+    height: 24px;
+    /* user-select: none; */
+}
+.nav-icon {
+    background-color: rgba(39, 45, 56, 0.85);
+    display: inline-block;
+    height: 2px;
+    width: 24px;
+}
+
+.nav-icon::after, .nav-icon::before {
+    content: "";
+    background-color: rgba(39, 45, 56, 0.85);
+    display: inline-block;
+    height: 2px;
+    width: 24px;
+    position: absolute;
+}
+
+.nav-icon::after {
+    transform: translateY(-8px);
+    transition: transform .2s ease-in;
+}
+
+.nav-icon::before {
+    transform: translateY(8px);
+    transition: transform .2s ease-in;
+}
+
+.menu-btn:checked ~ .header-menu {
+    max-height: 100vh;
+}
+
+.menu-btn:checked + .menu-icon .nav-icon {
+    background-color: transparent;
+}
+
+.menu-btn:checked + .menu-icon .nav-icon::before {
+    transform: rotate(-45deg);
+}
+
+.menu-btn:checked + .menu-icon .nav-icon::after {
+    transform: rotate(45deg);
+}
+
+.menu-btn:focus-visible + .menu-icon {
+    outline: 2px solid orange;
+}
+
+.header-menu:focus-within {
+    max-height: 100vh;
 }
